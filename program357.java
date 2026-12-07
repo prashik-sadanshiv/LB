@@ -1,0 +1,78 @@
+import java.util.Scanner;
+class Number
+{
+
+    private int Arr[];
+
+    public Number(int iSize)
+    {
+        Arr = new int[iSize];
+    }
+    public void Accept()
+    {
+        int iCnt = 0;
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter the element's: ");
+        for(iCnt = 0; iCnt < Arr.length; iCnt++)
+        {
+            Arr[iCnt] = scanner.nextInt();
+        }
+    }
+
+    public void Display()
+    {
+        int iCnt = 0;
+
+        System.out.println("Element's of Array are: ");
+        for(iCnt = 0; iCnt < Arr.length; iCnt++)
+        {
+            System.out.println(Arr[iCnt]);
+        }
+    }
+
+    public int Summation()
+    {
+        int iCnt = 0, iSum = 0;
+
+        for(iCnt = 0; iCnt < Arr.length; iCnt++)
+        {
+            iSum = iSum + Arr[iCnt];
+        }
+
+        return iSum;
+    }
+
+    public float Average()
+    {
+        int iCnt = 0, iSum = 0;
+
+        for(iCnt = 0; iCnt < Arr.length; iCnt++)
+        {
+            iSum = iSum + Arr[iCnt];
+        }
+        return ((float)iSum / (float)Arr.length);
+    }
+}
+class program357
+{
+    public static void main(String A[])
+    {
+        int iRet = 0;
+        float fRet = 0.0f;
+        
+        Number nobj1 = new Number(5);
+        nobj1.Accept();
+        nobj1.Display();
+
+        iRet = nobj1.Summation();
+        System.out.println("Summation is: "+iRet);
+
+        fRet = nobj1.Average();
+        System.out.println("Avarage is: "+fRet);
+
+        // deallocation of memory.... it is an option .. but if you write code will get completed
+        nobj1 = null;
+        System.gc();
+    }
+}
